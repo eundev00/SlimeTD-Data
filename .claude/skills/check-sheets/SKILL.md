@@ -18,7 +18,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 
 ## 시트 목록
 
-- 표 형식: Enums, Grades, LevelUpCosts, Towers, TowerProjectiles, Skills, HunterCardGachaPacks, Slimes, CoopStages, SingleStages, StageRewards, Items, NewAccount
+- 표 형식: Enums, Grades, LevelUpCosts, Towers, TowerProjectiles, Skills, SkillVisuals, HunterCardGachaPacks, Slimes, CoopStages, SingleStages, StageRewards, Items, NewAccount
 - `key,value` 형식: HunterCardGachaSettings, GameConstants
 - 스테이지 웨이브: `Waves/<codeName>.csv` (CoopStages·SingleStages의 스테이지마다 하나)
 
@@ -34,13 +34,13 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 
 ### B. 이넘
 7. `Enums.csv`: (enumName, name)이 중복되지 않고, 같은 이넘 안에서 value가 중복되지 않는다. value는 정수다
-8. 새 이넘은 1부터 시작한다. 단, 클라이언트 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `SlimeRenderGroup`, `TowerAttackType`)은 클라이언트 값(0부터)을 쓴다
+8. 새 이넘은 1부터 시작한다. 단, 클라이언트 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `SlimeVfxAnchor`, `SlimeRenderGroup`, `TowerAttackType`)은 클라이언트 값(0부터)을 쓴다
 9. 선택지 열의 값이 `Enums.csv`의 해당 이넘 이름에 있다 (README `Enums.csv`의 "시트.열 → 이넘" 표 기준)
 
 ### C. ID
-10. 각 시트의 키가 중복되지 않는다 (`LevelUpCosts`는 gradeId+level, `TowerProjectiles`는 towerId, 웨이브 파일은 wave+order, key,value 시트는 key)
+10. 각 시트의 키가 중복되지 않는다 (`LevelUpCosts`는 gradeId+level, `TowerProjectiles`는 towerId, `SkillVisuals`는 skillId, 웨이브 파일은 wave+order, key,value 시트는 key)
 11. ID 자릿수: 등급 1, 스테이지 2, 타워 3, 뽑기 팩 4, 스킬 5, 슬라임 6, 아이템 7
-12. 모든 시트의 ID를 통틀어 같은 값이 없다 (이넘 value는 ID가 아니므로 제외)
+12. 모든 시트의 ID를 통틀어 같은 값이 없다 (이넘 value는 ID가 아니므로 제외. `SkillVisuals.skillId`는 Skills를 가리키는 키라 제외)
 13. 스킬 ID = 타워ID×100+순번 (`skillId / 100 == towerId`)
 14. 스테이지 ID: `CoopStages`는 11~19, `SingleStages`는 21 이상. 두 시트를 합쳐 중복이 없다
 15. 아이템 ID: 재화 1000001~1999999, 특정 헌터 카드(예정) = 2000000+타워ID. 2100000~ 대역(없앤 헌터 카드 팩 아이템)을 쓰면 오류
@@ -49,7 +49,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 ### D. 참조
 17. `Towers.gradeId`, `LevelUpCosts.gradeId`, `GameConstants.summonGradeId` → Grades
 18. `HunterCardGachaPacks.guaranteeGradeId` → Grades (0은 보장 없음)
-19. `Skills.towerId`, `TowerProjectiles.towerId` → Towers, `Skills.upgradeOf` → Skills
+19. `Skills.towerId`, `TowerProjectiles.towerId` → Towers, `Skills.upgradeOf` → Skills, `SkillVisuals.skillId` → Skills (Skills의 스킬마다 SkillVisuals 행이 하나씩 있다)
 20. 웨이브 파일의 `slimeId` → Slimes
 21. `Items.targetId` → `HunterCard`(예정)면 Towers.towerId. 다른 타입은 비운다
 22. `NewAccount.itemId`, `StageRewards.itemId` → Items, `StageRewards.stageId` → CoopStages 또는 SingleStages
@@ -59,7 +59,6 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 24. **Skills**
     - `unlockLevel`(비우면 1)은 1~15
     - `upgradeOf`가 있으면 같은 타워의 스킬이고, 대체 대상의 해금 레벨이 더 낮다. 자기 자신은 안 된다
-    - `trigger=EveryNthAttack`이면 `nth`가 1 이상, 아니면 `nth`는 비운다
     - `chance`는 0 초과 100 이하, `cooldown`은 0 이상, `duration`은 0보다 크다
     - `value` 단위: AttackSpeed/DamageMultiplier/Slow는 퍼센트(%)만, Attack은 둘 다, 나머지(CritChance, CritBonus, MultiShot, Pierce, GoldGain, Splash, Stun, Cross)는 고정값만
     - Slow는 `duration` 필수, 1등급 타워의 Slow는 최대 5%

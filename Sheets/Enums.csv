@@ -33,7 +33,9 @@ VfxAnchor,Root,0,발밑 (클라이언트 값)
 VfxAnchor,Center,1,몸 중앙
 VfxAnchor,Head,2,머리
 VfxAnchor,Front,3,앞
-VfxAnchor,Target,4,맞은 적 위치
+SlimeVfxAnchor,Top,0,슬라임 머리 위 (클라이언트 값)
+SlimeVfxAnchor,Center,1,슬라임 몸 중앙
+SlimeVfxAnchor,Bottom,2,슬라임 발밑
 TowerAttackType,Melee,0,근접 (클라이언트 값)
 TowerAttackType,Projectile,1,투사체
 TowerAttackType,Beam,2,즉시 타격 빔
