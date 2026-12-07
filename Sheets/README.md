@@ -40,7 +40,6 @@
 | Grades | name | client | 화면 표시용 |
 | Towers | name | client | 화면 표시용 |
 | Skills | name | client | 화면 표시용 |
-| SkillVisuals | (전체) | client | 스킬 설명과 연출. 서버는 읽지 않는다 |
 | Slimes | renderGroup | client | 렌더링 순서용 |
 | CoopStages, SingleStages | name | client | 화면 표시용 |
 | Enums | description | client | 설명용 |
@@ -70,8 +69,6 @@
 | Towers.attackType | TowerAttackType |
 | Skills.trigger | SkillTrigger |
 | Skills.effectType | SkillEffectType |
-| SkillVisuals.vfxAnchor | VfxAnchor |
-| SkillVisuals.hitVfxAnchor | SlimeVfxAnchor |
 | Slimes.kind | SlimeKind |
 | Slimes.renderGroup | SlimeRenderGroup |
 | Items.itemType | ItemType |
@@ -162,12 +159,12 @@
 
 ## Skills.csv
 
-스킬 하나에 효과는 한 개다. 서버와 같이 쓰는 값과 이름만 둔다. 설명과 연출은 `SkillVisuals.csv`에 있다.
+스킬 하나에 효과는 한 개다. 서버와 같이 쓰는 값과 이름만 둔다. 화면에 보이는 이름·설명과 연출은 클라이언트의 스킬 연출 SO(`Assets/SODatas/SkillVisual/SkillVisual_{스킬ID}`)에 있다.
 
 | 열 | 설명 |
 |---|---|
 | skillId | 스킬 ID |
-| name | 화면에 보이는 이름 |
+| name | 작업자가 알아보는 이름 (화면 이름은 클라이언트 스킬 연출 SO) |
 | towerId | 귀속된 타워 |
 | unlockLevel | 해금 레벨 (비우면 1) |
 | upgradeOf | 대체하는 스킬 ID. 업그레이드일 때만. 같은 타워의 더 낮은 해금 레벨 스킬이어야 한다 |
@@ -177,24 +174,10 @@
 | effectType | 효과 종류 (아래) |
 | value | 수치. `%`를 붙이면 퍼센트, 없으면 고정값 |
 | duration | 지속 시간(초). 비우면 상시 |
-| attackHitDelay | 이 스킬이 발동한 공격의 타격 시점(초, 공격속도 1 기준). 전용 모션(`animTrigger`)이 있는 스킬만. **비우면 그 타워의 값** (`Towers.csv`, 거기도 비면 기본값) |
+| attackHitDelay | 이 스킬이 발동한 공격의 타격 시점(초, 공격속도 1 기준). 전용 모션(스킬 연출 SO의 `animTrigger`)이 있는 스킬만. **비우면 그 타워의 값** (`Towers.csv`, 거기도 비면 기본값) |
 | attackDuration | 이 스킬이 발동한 공격의 모션 길이(초). 비우면 그 타워의 값 |
 
 스킬 발동과 치명타는 공격 시작 시점에 판정한다. 연출은 클립의 `OnAttackCast`(없으면 `OnAttackHit`)에서, 데미지는 `OnAttackHit`에서 들어간다.
-
-### SkillVisuals.csv
-
-클라이언트 전용 스킬 설명과 연출. `Skills.csv`의 스킬마다 한 행이고 키는 `skillId`다. 서버는 이 시트를 읽지 않는다.
-
-| 열 | 설명 |
-|---|---|
-| skillId | 스킬 ID (`Skills.csv`) |
-| description | 화면에 보이는 설명 |
-| vfxKey | 스킬이 발동할 때 헌터 쪽에 재생할 연출 프리팹 이름 (PrefabKeys). 비우면 연출 없음 |
-| vfxAnchor | 연출을 붙일 헌터 앵커: `Root`(발밑) / `Center` / `Head` / `Front`. 비우면 Root. 타워 프리팹의 `TowerVfxAnchors`에 지정하지 않은 앵커는 Root로 대신한다 |
-| animTrigger | 스킬이 발동한 공격에 쓸 애니메이터 트리거 (예: `AttackJump`). 비우면 기본 `Attack`. 타워 애니메이터에 그 트리거와 State가 있어야 하고, 클립에 `OnAttackHit`/`OnAttackEnd`(연출을 휘두르는 순간에 띄우려면 `OnAttackCast`도) 이벤트가 있어야 한다 |
-| hitVfxKey | 이 스킬에 맞은 슬라임에 띄울 연출 프리팹 이름 (PrefabKeys). 비우면 없음. 효과에 `duration`이 있는 상태이상(`Slow`, `Stun`)이면 그 상태가 끝날 때까지 슬라임에 붙어 있고, 아니면 한 번 재생한다 |
-| hitVfxAnchor | 피격 연출을 붙일 슬라임 앵커 `SlimeVfxAnchor`: `Top`(머리 위) / `Center`(몸 중앙) / `Bottom`(발밑). 비우면 Top. 위치와 크기는 슬라임 프리팹의 앵커 오브젝트가 정한다 |
 
 스킬 아이콘은 시트에 적지 않는다. `Assets/Art/UI/SkillIcon/SkillIcon_{스킬ID}.png`(128x128)를 두고 스킬 아이콘 아틀라스로 묶어 로드한다. 스프라이트 이름은 파일 이름이고 코드에서는 `TowerSkillData.IconName`으로 얻는다.
 
