@@ -2,7 +2,7 @@
 summonBaseCost,10
 summonCostIncrease,2
 summonGradeId,1
-slowMinSpeedRatio,0.25
+slowMinSpeedRatio,0.6
 bossSlowScale,0.5
 energy.max,30
 energy.costPerBattle,5
