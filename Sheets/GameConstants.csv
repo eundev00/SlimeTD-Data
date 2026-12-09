@@ -13,3 +13,5 @@ hunter.attackHitDelay,0.63
 hunter.attackDuration,1
 hunter.spawnAttackDelay,1
 nickname.changeDiamond,100
+battle.startingLife,10
+battle.startingGold,50

@@ -42,11 +42,14 @@
 | Skills | name | client | 화면 표시용 |
 | Slimes | renderGroup | client | 렌더링 순서용 |
 | CoopStages, SingleStages | name | client | 화면 표시용 |
+| SingleStages | iconName, backgroundName | client | 로비 맵 아이콘·맵 배경 이미지 이름 |
 | Enums | description | client | 설명용 |
 | Items | name | client | 화면 표시용 |
 | NewAccount | (전체) | server | 새 계정 생성은 서버만 한다 |
 
 프리팹, 썸네일, 머티리얼 같은 Unity 에셋 연결은 시트에 넣지 않는다. 타워·슬라임 프리팹은 클라이언트가 `codeName`과 같은 이름의 프리팹을 로드하고, 썸네일 같은 나머지는 인스펙터에서 연결한다.
+
+- 예외: 스테이지 아이콘·배경 이미지 이름은 시트에 둔다 (`SingleStages.csv`의 `iconName`, `backgroundName`, 2026-12-10)
 
 ## Enums.csv
 
@@ -241,12 +244,20 @@
 | difficulty | **협동만.** `Difficulty` (`Normal` / `Hard` / `Hell`) |
 | name | 화면에 보이는 이름 |
 | enabled | 1/0. 0이면 고를 수 없다 |
-| startingLife | 시작 라이프 |
-| startingGold | 시작 골드 (인게임) |
 | spawnInterval | 한 무리 안에서 슬라임이 나오는 간격(초) |
 | interWaveDelay | 웨이브 사이 기본 대기(초) |
 | normalHpGrowth | 웨이브당 HP 증가율(복리, 0.06 = 6%). 일반 슬라임에만 적용 |
 | mapKey | 맵 이름. 클라이언트는 같은 이름의 맵 프리팹(`Assets/Prefabs/Game/Map/<mapKey>.prefab`)을 로드한다. 서버는 데이터 저장소 `Maps/<mapKey>.json`을 읽는다 |
+
+시작 라이프·시작 골드는 스테이지 시트가 아니라 `GameConstants.csv`(`battle.startingLife`, `battle.startingGold`)에 있다. 모든 스테이지가 같은 값을 쓴다 (2026-12-10).
+
+`SingleStages.csv`에만 있는 열 (클라이언트 전용, 서버는 읽지 않는다):
+
+| 열 | 설명 |
+|---|---|
+| iconName | 로비에 표시할 맵 아이콘 이미지 이름 (예: `StageIcon_SingleForest01`) |
+| backgroundName | 맵 배경 이미지 이름 (예: `StageBg_SingleForest01`) |
+
 ## StageRewards.csv
 
 스테이지를 한 판 끝낼 때 계정에 주는 보상. 싱글은 서버가 전투 결과를 확인(검증 일치)했을 때만, 협동은 끝날 때 전투에 남아 있던 사람(나갔거나 끊긴 사람 제외)에게 준다. 규칙은 싱글·협동 같다. 한 스테이지에 여러 줄을 둘 수 있다. 줄이 없는 스테이지는 보상이 없다
@@ -310,7 +321,7 @@
 
 ## GameConstants.csv
 
-게임 전역 상수. 행이 하나뿐인 값은 모두 여기에 둔다 (인게임 전투 규칙과 계정 성장 규칙). `key,value` 두 열이다. 값이 늘면 키에 묶음 접두어(`summon.` 등)를 붙인다. 처음 값은 클라이언트 `GameConfig` 에셋에서 옮겼다 (에셋에 저장되지 않은 값은 코드 기본값을 옮겼다). 스테이지마다 다를 수 있는 값(시작 라이프, 시작 골드)은 스테이지 시트(`CoopStages.csv`, `SingleStages.csv`)에 둔다. 디버그용 값(`ignoreGoldCost`, `autoStartWave`, `testTower`, `debugTowerLevel`)은 클라이언트 개발 설정이라 넣지 않는다.
+게임 전역 상수. 행이 하나뿐인 값은 모두 여기에 둔다 (인게임 전투 규칙과 계정 성장 규칙). `key,value` 두 열이다. 값이 늘면 키에 묶음 접두어(`summon.` 등)를 붙인다. 처음 값은 클라이언트 `GameConfig` 에셋에서 옮겼다 (에셋에 저장되지 않은 값은 코드 기본값을 옮겼다). 시작 라이프·시작 골드도 모든 스테이지가 같은 값이라 여기에 둔다 (2026-12-10, 그전에는 스테이지 시트 열이었다). 스테이지마다 달라지는 값만 스테이지 시트(`CoopStages.csv`, `SingleStages.csv`)에 둔다. 디버그용 값(`ignoreGoldCost`, `autoStartWave`, `testTower`, `debugTowerLevel`)은 클라이언트 개발 설정이라 넣지 않는다.
 
 | key | 설명 |
 |---|---|
@@ -319,6 +330,8 @@
 | summonGradeId | 소환 등급 |
 | slowMinSpeedRatio | 감속 하한. 기본 속도의 이 비율 밑으로 내려가지 않는다 |
 | bossSlowScale | 보스에게 걸리는 감속 비율 |
+| battle.startingLife | 시작 라이프 (1 이상, 모든 스테이지 공통. 협동은 둘이 같이 쓴다) |
+| battle.startingGold | 시작 골드 (인게임, 0 이상, 모든 스테이지 공통. 협동은 자리마다 따로 받는다) |
 | hunter.attackHitDelay | 헌터 공격 타격 시점 기본값(초, 공격속도 1 기준). `Towers.csv`에서 비운 헌터가 쓴다 |
 | hunter.attackDuration | 헌터 공격 모션 길이 기본값(초, 공격속도 1 기준, 연출용) |
 | hunter.spawnAttackDelay | 소환·합성으로 헌터가 생긴 뒤 첫 공격을 시작할 수 있을 때까지 기다리는 시간(초). **모든 헌터 같은 값** (2026-11-23 결정, 2026-11-27 1초로 정함). 공격속도와 무관하다. 클라이언트는 이 시간 동안 등장 모션을 보여주고 공격하지 않는다 (그전에는 등장 모션 구조 때문에 궁수·석궁·칼 계열은 약 1.05초, 모노리스·착한 슬라임은 0초였다) |

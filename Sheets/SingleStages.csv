@@ -1,2 +1,2 @@
-﻿stageId,codeName,name,enabled,startingLife,startingGold,spawnInterval,interWaveDelay,normalHpGrowth,mapKey
-21,SingleForest01,숲 1,1,10,50,0.8,2,0.06,Map_Forest02
+﻿stageId,codeName,name,enabled,spawnInterval,interWaveDelay,normalHpGrowth,mapKey,iconName,backgroundName
+21,SingleForest01,굽이굽이 모래길,1,0.8,2,0.06,Map_Forest02,StageIcon_SingleForest01,StageBg_SingleForest01
