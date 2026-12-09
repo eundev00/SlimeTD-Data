@@ -1,26 +1,26 @@
-﻿skillId,name,towerId,unlockLevel,upgradeOf,trigger,chance,cooldown,effectType,value,duration,attackHitDelay,attackDuration
-10101,묵직한 화살,101,5,,Always,,,Attack,3%,,,
-10102,쌍발 사격 I,101,10,,OnAttack,50,,MultiShot,1,,,
-10103,쌍발 사격 II,101,15,10102,OnAttack,50,,MultiShot,1,,,
-10301,재빠른 칼놀림,103,5,,Always,,,AttackSpeed,5%,,,
-10302,급소 노리기,103,10,,Always,,,CritChance,5,,,
-10303,분쇄 일격,103,15,,OnAttack,50,,DamageMultiplier,300%,,0.83,1.33
-10401,단단한 도끼날,104,5,,Always,,,Attack,5%,,,
-10402,벌목 수익 I,104,10,,OnAttack,50,,GoldGain,10,,,
-10403,벌목 수익 II,104,15,10402,OnAttack,50,,GoldGain,10,,,
-20401,강화 볼트,204,5,,Always,,,Attack,5%,,,
-20402,약점 조준,204,10,,Always,,,CritChance,10,,,
-20403,관통 볼트,204,15,,Always,,,Pierce,1,,,
-20201,숙련된 활솜씨,202,5,,Always,,,Attack,10%,,,
-20202,속사,202,10,,Always,,,AttackSpeed,10%,,,
-20203,폭발 화살,202,15,,OnAttack,50,,Splash,1,,,
-20301,단련 I,203,5,,Always,,,Attack,5%,,,
-20302,단련 II,203,10,20301,Always,,,Attack,10%,,,
-20303,단련 III,203,15,20302,Always,,,Attack,20%,,,
-10501,신나는 던지기,105,5,,Always,,,AttackSpeed,3%,,,
-10502,끈적 슬라임 I,105,10,,OnAttack,50,,Slow,10%,2,,
-10503,끈적 슬라임 II,105,15,10502,OnAttack,50,,Slow,20%,3,,
-30101,출력 강화,301,3,,Always,,,Attack,5%,,,
-30102,기절 I,301,6,,OnAttack,50,,Stun,1,1,,
-30103,연쇄 타격,301,10,,OnAttack,50,5,Cross,1,,,
-30104,기절 II,301,15,30102,OnAttack,50,,Stun,1,1,,
+﻿skillId,name,towerId,unlockLevel,upgradeOf,trigger,chance,cooldown,effectType,value,duration,attackHitDelay,attackDuration,projectile
+10101,묵직한 화살,101,5,,Always,,,Attack,3%,,,,
+10102,쌍발 사격 I,101,10,,OnAttack,50,,MultiShot,1,,,,1
+10103,쌍발 사격 II,101,15,10102,OnAttack,50,,MultiShot,1,,,,1
+10301,재빠른 칼놀림,103,5,,Always,,,AttackSpeed,5%,,,,
+10302,급소 노리기,103,10,,Always,,,CritChance,5,,,,
+10303,분쇄 일격,103,15,,OnAttack,50,,DamageMultiplier,300%,,0.83,1.33,0
+10401,단단한 도끼날,104,5,,Always,,,Attack,5%,,,,
+10402,벌목 수익 I,104,10,,OnAttack,50,,GoldGain,10,,,,0
+10403,벌목 수익 II,104,15,10402,OnAttack,50,,GoldGain,10,,,,0
+20401,강화 볼트,204,5,,Always,,,Attack,5%,,,,
+20402,약점 조준,204,10,,Always,,,CritChance,10,,,,
+20403,관통 볼트,204,15,,Always,,,Pierce,1,,,,
+20201,숙련된 활솜씨,202,5,,Always,,,Attack,10%,,,,
+20202,속사,202,10,,Always,,,AttackSpeed,10%,,,,
+20203,폭발 화살,202,15,,OnAttack,50,,Splash,1,,,,1
+20301,단련 I,203,5,,Always,,,Attack,5%,,,,
+20302,단련 II,203,10,20301,Always,,,Attack,10%,,,,
+20303,단련 III,203,15,20302,Always,,,Attack,20%,,,,
+10501,신나는 던지기,105,5,,Always,,,AttackSpeed,3%,,,,
+10502,끈적 슬라임 I,105,10,,OnAttack,50,,Slow,10%,2,,,0
+10503,끈적 슬라임 II,105,15,10502,OnAttack,50,,Slow,20%,3,,,0
+30101,출력 강화,301,3,,Always,,,Attack,5%,,,,
+30102,기절 I,301,6,,OnAttack,50,,Stun,1,1,,,0
+30103,연쇄 타격,301,10,,OnAttack,50,5,Cross,1,,,,1
+30104,기절 II,301,15,30102,OnAttack,50,,Stun,1,1,,,0
