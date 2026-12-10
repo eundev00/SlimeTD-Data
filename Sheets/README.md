@@ -1,4 +1,4 @@
-# 시트 편집 가이드
+﻿# 시트 편집 가이드
 
 이 폴더가 기획 데이터의 원본이다. 서버와 클라이언트는 여기서 받아 쓰고, 각자 복사본을 고치지 않는다.
 
@@ -42,7 +42,7 @@
 | Skills | name | client | 화면 표시용 |
 | Slimes | renderGroup | client | 렌더링 순서용 |
 | CoopStages, SingleStages | name | client | 화면 표시용 |
-| SingleStages | iconName, backgroundName | client | 로비 맵 아이콘·맵 배경 이미지 이름 |
+| SingleStages | iconName, backgroundName, order | client | 로비 맵 아이콘·맵 배경 이미지 이름, 로비 표시 순서 |
 | Enums | description | client | 설명용 |
 | Items | name | client | 화면 표시용 |
 | NewAccount | (전체) | server | 새 계정 생성은 서버만 한다 |
@@ -257,6 +257,7 @@
 |---|---|
 | iconName | 로비에 표시할 맵 아이콘 이미지 이름 (예: `StageIcon_SingleForest01`) |
 | backgroundName | 맵 배경 이미지 이름 (예: `StageBg_SingleForest01`) |
+| order | 로비에 보이는 순서 (작을수록 먼저, 1부터) |
 
 ## StageRewards.csv
 
