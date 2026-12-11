@@ -1,5 +1,7 @@
 ﻿stageId,codeName,name,enabled,spawnInterval,interWaveDelay,normalHpGrowth,mapKey,iconName,backgroundName,order
-21,SingleForest04,모래 언덕,1,0.8,2,0.06,Map_Forest04,StageIcon_SingleForest04,StageBg_SingleForest04,4
 22,SingleForest03,이끼 오솔길,1,0.8,2,0.06,Map_Forest03,StageIcon_SingleForest03,StageBg_SingleForest03,3
 23,SingleForest02,갈림목 숲,1,0.8,2,0.06,Map_Forest02,StageIcon_SingleForest02,StageBg_SingleForest02,2
 24,SingleForest01,도토리 숲,1,0.8,2,0.06,Map_Forest01,StageIcon_SingleForest01,StageBg_SingleForest01,1
+25,SingleForest04,반달 숲길,1,0.8,2,0.06,Map_Forest04,StageIcon_SingleForest04,StageBg_SingleForest04,4
+26,SingleForest05,숲속 연못,1,0.8,2,0.06,Map_Forest05,StageIcon_SingleForest05,StageBg_SingleForest05,5
+27,SingleForest06,굽이 숲길,1,0.8,2,0.06,Map_Forest06,StageIcon_SingleForest06,StageBg_SingleForest06,6
