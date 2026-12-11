@@ -61,6 +61,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
     - `upgradeOf`가 있으면 같은 타워의 스킬이고, 대체 대상의 해금 레벨이 더 낮다. 자기 자신은 안 된다
     - `chance`는 0 초과 100 이하, `cooldown`은 0 이상
     - `projectile`은 비우거나 0/1. 1은 `OnAttack` 스킬만 쓸 수 있고, 그 타워의 `TowerProjectiles` 행이 있어야 한다 (없으면 서버가 시작하지 않으므로 오류)
+    - `OnHit` 스킬은 능력이 GoldGain과 상태 능력(Slow, Stun, DamageOverTime)뿐이고, `attackHitDelay`·`attackDuration`은 비운다 (어기면 서버가 시작하지 않으므로 오류)
     - **SkillEffects** (능력):
     - `duration`은 비우거나 0보다 크다. `value` 단위: AttackSpeed/DamageMultiplier/Slow는 퍼센트(%)만, Attack은 둘 다, 나머지(CritChance, CritBonus, MultiShot, Pierce, GoldGain, Splash, Stun, Cross, DamageOverTime)는 고정값만
     - Slow는 `duration` 필수, 1등급 타워의 Slow는 최대 20%
