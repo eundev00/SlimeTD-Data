@@ -29,6 +29,7 @@ SkillEffectType,DamageMultiplier,8,피해 배율
 SkillEffectType,Splash,9,광역
 SkillEffectType,Stun,10,기절
 SkillEffectType,Cross,11,십자 범위
+SkillEffectType,DamageOverTime,12,지속 피해
 VfxAnchor,Root,0,발밑 (클라이언트 값)
 VfxAnchor,Center,1,몸 중앙
 VfxAnchor,Head,2,머리

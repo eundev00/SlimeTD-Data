@@ -18,7 +18,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 
 ## 시트 목록
 
-- 표 형식: Enums, Grades, LevelUpCosts, Towers, TowerProjectiles, Skills, HunterCardGachaPacks, Slimes, CoopStages, SingleStages, StageRewards, Items, NewAccount
+- 표 형식: Enums, Grades, LevelUpCosts, Towers, TowerProjectiles, Skills, SkillEffects, HunterCardGachaPacks, Slimes, CoopStages, SingleStages, StageRewards, Items, NewAccount
 - `key,value` 형식: HunterCardGachaSettings, GameConstants
 - 스테이지 웨이브: `Waves/<codeName>.csv` (CoopStages·SingleStages의 스테이지마다 하나)
 
@@ -38,7 +38,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 9. 선택지 열의 값이 `Enums.csv`의 해당 이넘 이름에 있다 (README `Enums.csv`의 "시트.열 → 이넘" 표 기준)
 
 ### C. ID
-10. 각 시트의 키가 중복되지 않는다 (`LevelUpCosts`는 gradeId+level, `TowerProjectiles`는 towerId, 웨이브 파일은 wave+order, key,value 시트는 key)
+10. 각 시트의 키가 중복되지 않는다 (`LevelUpCosts`는 gradeId+level, `TowerProjectiles`는 towerId, `SkillEffects`는 skillId+effectType, 웨이브 파일은 wave+order, key,value 시트는 key)
 11. ID 자릿수: 등급 1, 스테이지 2, 타워 3, 뽑기 팩 4, 스킬 5, 슬라임 6, 아이템 7
 12. 모든 시트의 ID를 통틀어 같은 값이 없다 (이넘 value는 ID가 아니므로 제외)
 13. 스킬 ID = 타워ID×100+순번 (`skillId / 100 == towerId`)
@@ -49,7 +49,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 ### D. 참조
 17. `Towers.gradeId`, `LevelUpCosts.gradeId`, `GameConstants.summonGradeId` → Grades
 18. `HunterCardGachaPacks.guaranteeGradeId` → Grades (0은 보장 없음)
-19. `Skills.towerId`, `TowerProjectiles.towerId` → Towers, `Skills.upgradeOf` → Skills
+19. `Skills.towerId`, `TowerProjectiles.towerId` → Towers, `Skills.upgradeOf` → Skills, `SkillEffects.skillId` → Skills. Skills의 스킬마다 SkillEffects 줄이 하나 이상 있다 (없으면 서버가 시작하지 않으므로 오류)
 20. 웨이브 파일의 `slimeId` → Slimes
 21. `Items.targetId` → `HunterCard`(예정)면 Towers.towerId. 다른 타입은 비운다
 22. `NewAccount.itemId`, `StageRewards.itemId` → Items, `StageRewards.stageId` → CoopStages 또는 SingleStages
@@ -59,11 +59,14 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 24. **Skills**
     - `unlockLevel`(비우면 1)은 1~15
     - `upgradeOf`가 있으면 같은 타워의 스킬이고, 대체 대상의 해금 레벨이 더 낮다. 자기 자신은 안 된다
-    - `chance`는 0 초과 100 이하, `cooldown`은 0 이상, `duration`은 0보다 크다
-    - `value` 단위: AttackSpeed/DamageMultiplier/Slow는 퍼센트(%)만, Attack은 둘 다, 나머지(CritChance, CritBonus, MultiShot, Pierce, GoldGain, Splash, Stun, Cross)는 고정값만
-    - Slow는 `duration` 필수, 1등급 타워의 Slow는 최대 20%
-    - Stun은 `duration` 필수. `value`는 쓰지 않지만 클라이언트 임포터 때문에 비우지 않는다
+    - `chance`는 0 초과 100 이하, `cooldown`은 0 이상
     - `projectile`은 비우거나 0/1. 1은 `OnAttack` 스킬만 쓸 수 있고, 그 타워의 `TowerProjectiles` 행이 있어야 한다 (없으면 서버가 시작하지 않으므로 오류)
+    - **SkillEffects** (능력):
+    - `duration`은 비우거나 0보다 크다. `value` 단위: AttackSpeed/DamageMultiplier/Slow는 퍼센트(%)만, Attack은 둘 다, 나머지(CritChance, CritBonus, MultiShot, Pierce, GoldGain, Splash, Stun, Cross, DamageOverTime)는 고정값만
+    - Slow는 `duration` 필수, 1등급 타워의 Slow는 최대 20%
+    - Stun은 `duration` 필수. `value`는 쓰지 않지만 비우지 않는다
+    - DamageOverTime은 value > 0, `duration`·`interval` 필수이고 interval ≤ duration. 다른 종류는 `interval`을 비운다
+    - 한 스킬에 같은 effectType이 두 번 있으면 오류, Cross와 Splash가 같이 있으면 오류
 25. **LevelUpCosts**: Grades의 모든 등급에 레벨 1~14가 빠짐없이 있다. `cards`, `coin`은 0 이상. `Grades.gachaWeight`가 0인 등급(뽑기에서 안 나옴)은 `cards`가 모두 0이어야 한다 (아니면 카드를 얻을 길이 없어 오류). 같은 등급 안에서 레벨이 오를수록 cards·coin이 줄어들면 경고
 26. **Towers**: attackRange, attackInterval > 0, 타격 시점(`attackHitDelay`, 비면 `hunter.attackHitDelay`) < `attackInterval` (전용 모션 스킬의 `attackHitDelay`도 그 타워 간격보다 짧다), critChance 0~100, critBonus/unlockDiamondPrice ≥ 0. 일반·희귀·영웅(`gachaWeight` > 0인 등급) 헌터의 `startUnlocked`가 1이 아니면 경고 (정책: 시작부터 보유). 잠긴 헌터인데 `unlockDiamondPrice`가 0이면 경고 (구매 불가, 전설 가격 미정이면 이벤트 지급만 가능)
     - **TowerProjectiles**: `attackType=Projectile`인 타워는 행이 반드시 있고, 다른 타워는 행이 없다. speed, hitRadius, lifetime > 0

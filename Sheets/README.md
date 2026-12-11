@@ -71,7 +71,7 @@
 | (클라이언트 `StageData` 에셋) | GameMode (`Single` 1 / `Coop` 2. 시트가 모드별로 나뉘어 시트 열로는 쓰지 않는다) |
 | Towers.attackType | TowerAttackType |
 | Skills.trigger | SkillTrigger |
-| Skills.effectType | SkillEffectType |
+| SkillEffects.effectType | SkillEffectType |
 | Slimes.kind | SlimeKind |
 | Slimes.renderGroup | SlimeRenderGroup |
 | Items.itemType | ItemType |
@@ -162,7 +162,7 @@
 
 ## Skills.csv
 
-스킬 하나에 효과는 한 개다. 서버와 같이 쓰는 값과 이름만 둔다. 화면에 보이는 이름·설명과 연출은 클라이언트의 스킬 연출 SO(`Assets/SODatas/SkillVisual/SkillVisual_{스킬ID}`)에 있다.
+스킬이 언제, 얼마나 자주 발동하는지를 둔다. 스킬이 발동하면 대상에게 하는 일(능력)은 `SkillEffects.csv`에 있고, 스킬 하나에 능력이 여러 개일 수 있다 (2026-12-11, 그전에는 이 시트의 effectType·value·duration 열이 효과 하나였다). 서버와 같이 쓰는 값과 이름만 둔다. 화면에 보이는 이름·설명과 연출은 클라이언트의 스킬 연출 SO(`Assets/SODatas/SkillVisual/SkillVisual_{스킬ID}`)에 있다.
 
 | 열 | 설명 |
 |---|---|
@@ -174,9 +174,6 @@
 | trigger | 발동 시점: `Always` / `OnAttack` / `OnHit` / `OnKill` / `EveryNthAttack` (N 열은 2026-12-04에 지웠다. 쓰려면 서버와 같이 열을 다시 정한다) |
 | chance | 발동 확률(%). 비우면 확률 판정 없음 |
 | cooldown | 쿨타임(초). 비우면 없음 |
-| effectType | 효과 종류 (아래) |
-| value | 수치. `%`를 붙이면 퍼센트, 없으면 고정값 |
-| duration | 지속 시간(초). 비우면 상시 |
 | attackHitDelay | 이 스킬이 발동한 공격의 타격 시점(초, 공격속도 1 기준). 전용 모션(스킬 연출 SO의 `animTrigger`)이 있는 스킬만. **비우면 그 타워의 값** (`Towers.csv`, 거기도 비면 기본값) |
 | attackDuration | 이 스킬이 발동한 공격의 모션 길이(초). 비우면 그 타워의 값 |
 | projectile | 이 스킬이 발동한 공격이 투사체로 날아가는가 (0/1, OnAttack만. 비우면 0). 1이면 헌터 투사체(`TowerProjectiles`, 없으면 에러)가 날아가 **도착할 때** 스킬 효과가 들어가고, 0이면 투사체 없이 타격 순간 바로 들어간다. 효과 종류와 상관없다. 투사체 모양은 클라이언트 스킬 연출 SO의 `projectile`이고, 1이면 채우고 0이면 비운다 |
@@ -184,6 +181,22 @@
 스킬 발동과 치명타는 공격 시작 시점에 판정한다. 연출은 클립의 `OnAttackCast`(없으면 `OnAttackHit`)에서, 데미지는 `OnAttackHit`에서 들어간다.
 
 스킬 아이콘은 시트에 적지 않는다. `Assets/Art/UI/SkillIcon/SkillIcon_{스킬ID}.png`(128x128)를 두고 스킬 아이콘 아틀라스로 묶어 로드한다. 스프라이트 이름은 파일 이름이고 코드에서는 `TowerSkillData.IconName`으로 얻는다.
+
+## SkillEffects.csv
+
+스킬의 능력. 한 줄이 능력 하나이고, 한 스킬의 능력은 `skillId`를 같이 쓴다 (능력은 따로 ID가 없다). Unreal GAS의 GameplayEffect에 해당한다 (클라이언트 Doc/슬라임TD_타워스킬설계.md "스킬 · 능력 · 연출").
+
+| 열 | 설명 |
+|---|---|
+| skillId | 이 능력의 스킬 (`Skills.csv`) |
+| effectType | 능력 종류 (아래) |
+| value | 수치. `%`를 붙이면 퍼센트, 없으면 고정값 |
+| duration | 지속 시간(초). 비우면 상시 |
+| interval | `DamageOverTime`의 피해 간격(초). 다른 종류는 비운다 |
+
+- `Skills.csv`의 스킬마다 능력이 한 줄 이상 있어야 하고, `Skills.csv`에 없는 skillId는 쓸 수 없다 (서버가 시작하지 않는다)
+- 한 스킬에 같은 effectType을 두 번 쓸 수 없다. `Cross`와 `Splash`는 한 스킬에 같이 쓸 수 없다
+- 업그레이드 스킬(`upgradeOf`)도 자기 능력 줄을 따로 갖는다 (하위 스킬 능력을 물려받지 않는다)
 
 ### effectType과 수치 해석
 
@@ -196,15 +209,21 @@
 | MultiShot | 고정만 | **추가로** 쏘는 발수 (2연발이면 1) |
 | DamageMultiplier | 퍼센트만 | 공격력의 **총** 배율 (300%는 3배). 발동 시 치명타 판정을 하지 않는다 |
 | Pierce | 고정만 | **추가로** 관통하는 대상 수 (1이면 총 2마리). 맞은 모든 대상에게 같은 데미지 |
-| Slow | 퍼센트만 | 적의 이동속도 N% 감소. `duration`(초) 필수. 1등급 타워는 최대 20%. 중첩 규칙은 Doc/슬라임TD_타워스킬설계.md 5장. OnAttack이면 상태이상 스킬이다 (아래) |
+| Slow | 퍼센트만 | 적의 이동속도 N% 감소. `duration`(초) 필수. 1등급 타워는 최대 20%. **같은 스킬**은 헌터가 여러 마리여도 하나이고, 다시 걸리면 남은 시간만 처음으로 되돌린다. **다른 스킬**은 곱해서 쌓인다 (Doc/슬라임TD_타워스킬설계.md 5장). 상태 능력이다 (아래) |
 | Splash | 고정만 | 맞은 대상 중심 반경 N 안의 다른 슬라임에게 **같은 데미지**를 준다 (중심 대상 제외, 화살은 첫 타격 때 한 번만) |
 | GoldGain | 고정만 | 골드 +N (인게임). 공격 1회마다 확률 판정 후 바로 얻는다 (OnAttack) |
-| Stun | 고정만 | 적을 `duration`(초) 동안 기절시킨다. **value는 쓰지 않는다.** 비우지 않고 1을 넣어 둔다. 상태이상 스킬이다 (아래) |
+| Stun | 고정만 | 적을 `duration`(초) 동안 기절시킨다. **value는 쓰지 않는다.** 비우지 않고 1을 넣어 둔다. 같은 스킬은 남은 시간과 비교해 긴 쪽. 상태 능력이다 (아래) |
 | Cross | 고정만 | 맞은 대상과, 그 위치에서 앞뒤좌우 N칸(한 칸 = 1) 안의 슬라임에게 **같은 데미지**를 준다 (십자 모양) |
+| DamageOverTime | 고정만 | 지속 피해. `interval`초마다 피해 N을 `duration`초 동안 준다 (예: duration 3, interval 1 → 3번). `duration`·`interval` 필수, interval ≤ duration. 치명타가 없고 헌터 레벨과 무관하다. 첫 피해는 건 뒤 interval초. **같은 스킬**은 헌터가 여러 마리여도 하나이고 다시 걸리면 남은 시간만 처음으로 되돌린다. **다른 스킬**은 따로 쌓인다. 처치는 마지막에 건 헌터. 상태 능력이다 (아래) |
+
+**상태 능력**은 Slow, Stun, DamageOverTime이다. 맞은 슬라임에 상태를 건다.
 
 **공격 1회에 OnAttack 스킬은 하나만 발동한다.** 해금 레벨이 높은 스킬부터(같으면 skillId가 큰 것부터) 확률을 굴리고, 하나가 터지면 나머지는 굴리지 않는다(쿨타임도 쓰지 않는다). **스킬이 발동한 공격은 종류와 상관없이(GoldGain, Stun 포함) 치명타 판정을 하지 않는다.** 그 공격의 화살 전부가 치명타 없이 같은 데미지가 된다. Always 패시브는 해당하지 않는다. chance와 cooldown은 함께 쓸 수 있고, 쿨타임은 공격속도와 무관하게 발동했을 때부터 흐른다.
 
-**상태이상 스킬(OnAttack의 Stun, Slow)이 발동한 공격은 피해를 주지 않는다.** 타겟에 상태이상만 건다 (`projectile`이 1이면 투사체가 도착할 때). 일반 피해는 스킬이 발동하지 않은 공격에만 들어간다.
+**스킬이 발동한 공격은 그 스킬의 능력만 적용한다.**
+- 능력이 **모두 상태 능력**이면 피해를 주지 않고 타겟에 상태만 건다 (`projectile`이 1이면 투사체가 도착할 때)
+- 상태가 아닌 능력이 있으면 피해를 준다 (DamageMultiplier면 그 배율, Splash·Cross면 그 범위). 그리고 맞은 슬라임 모두에 그 스킬의 상태를 건다 (예: DamageMultiplier 200% + Stun 1초 = 2배 피해 후 기절)
+- **상시(Always) 스킬의 상태 능력은 패시브다.** 스킬이 발동하지 않은 공격이 맞힐 때마다 그 상태를 건다 (관통으로 맞은 슬라임 포함). 스킬이 발동한 공격에는 걸지 않는다
 
 스킬이 발동하지 않은 공격은 헌터 `attackType`을 따른다 (`Projectile`이면 투사체, 아니면 바로).
 
