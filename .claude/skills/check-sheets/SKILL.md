@@ -64,10 +64,11 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
     - `trigger`는 `Always` / `OnAttack` / `OnHit`만 (다른 값은 서버가 시작하지 않으므로 오류)
     - `OnHit` 스킬은 `attackHitDelay`·`attackDuration`을 비운다 (어기면 서버가 시작하지 않으므로 오류)
     - 능력의 대상과 발동 시점 (서버와 같은 규칙, 어긋나면 서버가 시작하지 않으므로 오류):
-      - 대상: 헌터 = Attack, AttackSpeed, CritChance, CritBonus, Pierce / 이 공격 = MultiShot, DamageMultiplier, Splash, Cross / 맞은 슬라임 = Slow, Stun, DamageOverTime / 주인 자리 = GoldGain
+      - 대상: 헌터 = Attack, AttackSpeed, CritChance, CritBonus, Pierce, BossPriority / 이 공격 = MultiShot, DamageMultiplier, Splash, Cross / 맞은 슬라임 = Slow, Stun, DamageOverTime / 주인 자리 = GoldGain
       - 발동 시점마다 쓸 수 있는 대상: `Always` = 헌터·맞은 슬라임, `OnAttack` = 이 공격·맞은 슬라임·주인 자리, `OnHit` = 맞은 슬라임·주인 자리
     - **SkillEffects** (능력):
-    - `duration`은 비우거나 0보다 크다. `value` 단위: AttackSpeed/DamageMultiplier/Slow는 퍼센트(%)만, Attack은 둘 다, 나머지(CritChance, CritBonus, MultiShot, Pierce, GoldGain, Splash, Stun, Cross, DamageOverTime)는 고정값만
+    - `duration`은 비우거나 0보다 크다. `value` 단위: AttackSpeed/DamageMultiplier/Slow는 퍼센트(%)만, Attack은 둘 다, 나머지(CritChance, CritBonus, MultiShot, Pierce, GoldGain, Splash, Stun, Cross, DamageOverTime, BossPriority)는 고정값만
+    - BossPriority는 `value`를 쓰지 않지만 비우지 않는다
     - Slow는 `duration` 필수, 1등급 타워의 Slow는 최대 20%
     - Stun은 `duration` 필수. `value`는 쓰지 않지만 비우지 않는다
     - DamageOverTime은 value > 0, `duration`·`interval` 필수이고 interval ≤ duration. 다른 종류는 `interval`을 비운다
