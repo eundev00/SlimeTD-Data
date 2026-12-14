@@ -15,8 +15,6 @@ SlimeRenderGroup,Boss,1,보스 렌더링 버킷 (클라이언트 값)
 SkillTrigger,Always,0,상시 (클라이언트 값)
 SkillTrigger,OnAttack,1,공격할 때
 SkillTrigger,OnHit,2,맞혔을 때
-SkillTrigger,OnKill,3,처치했을 때
-SkillTrigger,EveryNthAttack,4,N번째 공격마다
 SkillEffectType,CritChance,0,치명타 확률 (클라이언트 값)
 SkillEffectType,CritBonus,1,치명타 보너스
 SkillEffectType,AttackSpeed,2,공격속도
