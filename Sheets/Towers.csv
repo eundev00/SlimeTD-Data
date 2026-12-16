@@ -1,4 +1,4 @@
 ﻿towerId,codeName,name,gradeId,enabled,attackRange,attackInterval,critChance,critBonus,startUnlocked,unlockDiamondPrice,inGacha,attackHitDelay,attackDuration
-106,WaterSlime,물방울 슬라임,1,1,2,1.5,10,100,1,0,1,0.13,0.55
-107,SproutSlime,새싹 슬라임,1,1,2,1.5,10,100,1,0,1,0.13,0.55
-108,PebbleSlime,조약돌 슬라임,1,1,2,1.5,10,100,1,0,1,0.13,0.55
+101,WaterSlime,물방울 슬라임,1,1,2,1.5,10,100,1,0,1,0.13,0.55
+102,SproutSlime,새싹 슬라임,1,1,2,1.5,10,100,1,0,1,0.13,0.55
+103,PebbleSlime,조약돌 슬라임,1,1,2,1.5,10,100,1,0,1,0.13,0.55
