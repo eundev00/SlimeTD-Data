@@ -34,7 +34,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 
 ### B. 이넘
 7. `Enums.csv`: (enumName, name)이 중복되지 않고, 같은 이넘 안에서 value가 중복되지 않는다. value는 정수다
-8. 새 이넘은 1부터 시작한다. 단, 클라이언트 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `EnemyVfxAnchor`, `EnemyRenderGroup`, `TowerAttackType`)은 클라이언트 값(0부터)을 쓴다
+8. 새 이넘은 1부터 시작한다. 단, 클라이언트 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `EnemyVfxAnchor`, `EnemyRenderGroup`)은 클라이언트 값(0부터)을 쓴다
 9. 선택지 열의 값이 `Enums.csv`의 해당 이넘 이름에 있다 (README `Enums.csv`의 "시트.열 → 이넘" 표 기준)
 
 ### C. ID
@@ -75,7 +75,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
     - 한 스킬에 같은 effectType이 두 번 있으면 오류, Cross와 Splash가 같이 있으면 오류
 25. **LevelUpCosts**: Grades의 모든 등급에 레벨 1~14가 빠짐없이 있다. `cards`, `coin`은 0 이상. `Grades.gachaWeight`가 0인 등급(뽑기에서 안 나옴)은 `cards`가 모두 0이어야 한다 (아니면 카드를 얻을 길이 없어 오류). 같은 등급 안에서 레벨이 오를수록 cards·coin이 줄어들면 경고
 26. **Towers**: attackRange, attackInterval > 0, 타격 시점(`attackHitDelay`, 비면 `tower.attackHitDelay`) < `attackInterval` (전용 모션 스킬의 `attackHitDelay`도 그 타워 간격보다 짧다), critChance 0~100, critBonus/unlockDiamondPrice ≥ 0. 일반·희귀·영웅(`gachaWeight` > 0인 등급) 타워의 `startUnlocked`가 1이 아니면 경고 (정책: 시작부터 보유). 잠긴 타워인데 `unlockDiamondPrice`가 0이면 경고 (구매 불가, 전설 가격 미정이면 이벤트 지급만 가능)
-    - **TowerProjectiles**: `attackType=Projectile`인 타워는 행이 반드시 있고, 다른 타워는 행이 없다. speed, hitRadius, lifetime > 0
+    - **TowerProjectiles**: 모든 타워는 행이 반드시 있다. speed, hitRadius, lifetime > 0
 27. **Grades**: baseAttack > 0, attackGrowthRate/gachaWeight ≥ 0
 28. **뽑기**: 팩 cardCount ≥ 1, price ≥ 0 (팩 티켓). 설정은 `maxLevelRefundCoin` ≥ 0 하나뿐이다. 천장·잠긴 카드 키(`lockedCardChance`, `pityCount`, `pityGradeId`)가 남아 있으면 경고 (2026-11-24 삭제됨)
 29. **Enemies**: Boss는 `instantGameOver` 필수, Normal은 비운다(경고). `renderGroup`이 `kind`와 다르면 경고. baseHealth, baseSpeed > 0, lifeCost, goldReward ≥ 0

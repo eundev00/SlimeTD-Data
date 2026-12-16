@@ -36,5 +36,3 @@ VfxAnchor,Front,3,앞
 EnemyVfxAnchor,Top,0,적 머리 위 (클라이언트 값)
 EnemyVfxAnchor,Center,1,적 몸 중앙
 EnemyVfxAnchor,Bottom,2,적 발밑
-TowerAttackType,Projectile,1,투사체
-TowerAttackType,Beam,2,즉시 타격 빔

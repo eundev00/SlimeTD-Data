@@ -63,13 +63,12 @@
 | description | 설명 |
 
 - 새 이넘은 1부터 시작하고 0은 "없음"으로 비워 둔다
-- 클라이언트에 이미 있는 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `EnemyVfxAnchor`, `EnemyRenderGroup`, `TowerAttackType`)은 에셋·프리팹에 숫자로 저장돼 있을 수 있어 **클라이언트 값(0부터)을 그대로** 쓴다
+- 클라이언트에 이미 있는 이넘(`SkillTrigger`, `SkillEffectType`, `VfxAnchor`, `EnemyVfxAnchor`, `EnemyRenderGroup`)은 에셋·프리팹에 숫자로 저장돼 있을 수 있어 **클라이언트 값(0부터)을 그대로** 쓴다
 
 | 시트.열 | 이넘 |
 |---|---|
 | CoopStages.difficulty | Difficulty |
 | (클라이언트 `StageData` 에셋) | GameMode (`Single` 1 / `Coop` 2. 시트가 모드별로 나뉘어 시트 열로는 쓰지 않는다) |
-| Towers.attackType | TowerAttackType |
 | Skills.trigger | SkillTrigger |
 | SkillEffects.effectType | SkillEffectType |
 | Enemies.kind | EnemyKind |
@@ -113,7 +112,6 @@
 | codeName | 영문 코드명. 에셋 이름 `TowerData_<코드명>`에 쓰인다 |
 | name | 화면에 보이는 이름 |
 | gradeId | 등급 ID |
-| attackType | 공격 방식 `TowerAttackType`: `Projectile`(투사체) / `Beam`(즉시 타격 빔). 근접(`Melee`, 0)은 2026-12-16에 없앴다 (모든 타워는 투사체나 스킬이 날아간다). `Projectile`이면 `TowerProjectiles.csv`에 행이 있어야 한다. 투사체가 어떻게 생겼는지(프리팹)는 클라이언트가 정한다 |
 | enabled | 활성 (1/0) |
 | attackRange | 사거리 |
 | attackInterval | **공격 간격**(초, 공격속도 1 기준): 공격 시작부터 다음 공격 시작까지. 타워의 공격 템포(DPS)는 이 값 하나로 정해진다 (2026-11-27 사용자 결정. 그전 `attackCooldown`은 모션이 끝난 뒤 흐르는 쿨다운이라 애니메이션이 길수록 손해였다). 실제 간격 = 값 ÷ 공격속도 |
@@ -129,7 +127,7 @@
 
 ## TowerProjectiles.csv
 
-투사체를 쓰는 타워(`attackType=Projectile`)만 한 행씩 둔다. 키는 `towerId`이고, 타워와 1:1이라 별도 ID가 없다. 투사체 관련 값이 늘어나면 `Towers.csv`가 아니라 여기에 열을 추가한다. 투사체는 발사 시점의 목표 위치로 직진하며 추적하지 않는다 (경로상 다른 적과 부딪히면 그쪽을 맞힌다).
+모든 타워가 한 행씩 둔다 (2026-12-16 `Towers.attackType` 삭제: 모든 공격은 투사체로 날아가고, 화살·빔 같은 차이는 클라이언트 투사체 모양뿐이다). 키는 `towerId`이고, 타워와 1:1이라 별도 ID가 없다. 투사체 관련 값이 늘어나면 `Towers.csv`가 아니라 여기에 열을 추가한다. 투사체는 발사 시점의 목표 위치로 직진하며 추적하지 않는다 (경로상 다른 적과 부딪히면 그쪽을 맞힌다).
 
 | 열 | 설명 |
 |---|---|
@@ -139,7 +137,6 @@
 | lifetime | 수명(초). 이 시간 안에 아무것도 못 맞히면 사라진다 |
 
 - 값은 클라이언트 투사체 프리팹(`ArcherArrow`, `CrossbowBolt`, `GoodSlimeBall`)의 `Projectile` 컴포넌트에서 옮겼다. 모노리스(301)는 빔처럼 보이는 투사체이고 값은 착한 슬라임과 같다. 클라이언트는 이 시트 값을 `TowerData`로 받아 투사체에 적용하고, 프리팹은 모양만 정한다
-- 빔 전용 값이 생기면 같은 방식으로 `TowerBeams.csv`를 만든다
 
 ## TowerCardGachaPacks.csv
 
@@ -228,7 +225,7 @@
 - 상태가 아닌 능력이 있으면 피해를 준다 (DamageMultiplier면 그 배율, Splash·Cross면 그 범위). 그리고 맞은 적 모두에 그 스킬의 상태를 건다 (예: DamageMultiplier 200% + Stun 1초 = 2배 피해 후 기절)
 - **상시(Always) 스킬의 상태 능력은 패시브다.** 스킬이 발동하지 않은 공격이 맞힐 때마다 그 상태를 건다 (관통으로 맞은 적 포함). 스킬이 발동한 공격에는 걸지 않는다
 
-스킬이 발동하지 않은 공격은 타워 `attackType`을 따른다 (`Projectile`이면 투사체, 아니면 바로).
+스킬이 발동하지 않은 공격은 항상 타워 투사체로 날아간다.
 
 허용되지 않는 단위를 쓰거나 해석할 수 없는 값이 있는 행은 클라이언트에 반영하지 않고 보고한다.
 
