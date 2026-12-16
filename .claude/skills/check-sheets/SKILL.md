@@ -60,7 +60,6 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
     - `unlockLevel`(비우면 1)은 1~15
     - `upgradeOf`가 있으면 같은 타워의 스킬이고, 대체 대상의 해금 레벨이 더 낮다. 자기 자신은 안 된다
     - `chance`는 0 초과 100 이하, `cooldown`은 0 이상
-    - `projectile`은 비우거나 0/1. 1은 `OnAttack` 스킬만 쓸 수 있고, 그 타워의 `TowerProjectiles` 행이 있어야 한다 (없으면 서버가 시작하지 않으므로 오류)
     - `trigger`는 `Always` / `OnAttack` / `OnHit`만 (다른 값은 서버가 시작하지 않으므로 오류)
     - `OnHit` 스킬은 `attackHitDelay`·`attackDuration`을 비운다 (어기면 서버가 시작하지 않으므로 오류)
     - 능력의 대상과 발동 시점 (서버와 같은 규칙, 어긋나면 서버가 시작하지 않으므로 오류):
