@@ -8,10 +8,10 @@ ItemType,Currency,1,재화
 ItemScope,Account,1,계정에 저장
 ItemScope,Battle,2,스테이지 안에서만 쓰고 사라짐
 OpenMode,OnAcquire,1,인벤토리에 들어오는 순간 판정
-SlimeKind,Normal,1,일반 슬라임
-SlimeKind,Boss,2,보스
-SlimeRenderGroup,Normal,0,일반 렌더링 버킷 (클라이언트 값)
-SlimeRenderGroup,Boss,1,보스 렌더링 버킷 (클라이언트 값)
+EnemyKind,Normal,1,일반 적
+EnemyKind,Boss,2,보스
+EnemyRenderGroup,Normal,0,일반 렌더링 버킷 (클라이언트 값)
+EnemyRenderGroup,Boss,1,보스 렌더링 버킷 (클라이언트 값)
 SkillTrigger,Always,0,상시 (클라이언트 값)
 SkillTrigger,OnAttack,1,공격할 때
 SkillTrigger,OnHit,2,맞혔을 때
@@ -33,9 +33,8 @@ VfxAnchor,Root,0,발밑 (클라이언트 값)
 VfxAnchor,Center,1,몸 중앙
 VfxAnchor,Head,2,머리
 VfxAnchor,Front,3,앞
-SlimeVfxAnchor,Top,0,슬라임 머리 위 (클라이언트 값)
-SlimeVfxAnchor,Center,1,슬라임 몸 중앙
-SlimeVfxAnchor,Bottom,2,슬라임 발밑
-TowerAttackType,Melee,0,근접 (클라이언트 값)
+EnemyVfxAnchor,Top,0,적 머리 위 (클라이언트 값)
+EnemyVfxAnchor,Center,1,적 몸 중앙
+EnemyVfxAnchor,Bottom,2,적 발밑
 TowerAttackType,Projectile,1,투사체
 TowerAttackType,Beam,2,즉시 타격 빔

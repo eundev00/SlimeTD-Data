@@ -1,4 +1,4 @@
-﻿wave,order,slimeId,count,delay
+﻿wave,order,enemyId,count,delay
 1,1,100001,10,
 2,1,100001,10,
 3,1,100001,10,

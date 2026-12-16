@@ -1,0 +1,2 @@
+﻿enemyId,codeName,kind,baseHealth,baseSpeed,lifeCost,goldReward,instantGameOver,renderGroup,radius
+100001,Slime_01,Normal,50,1,1,1,,Normal,0.3
