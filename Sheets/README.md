@@ -254,7 +254,7 @@
 스테이지 = 플레이어가 고르는 게임 하나. 모드마다 시트가 따로다 (2026-11-27 사용자 결정, 그전에는 `Stages.csv` 하나였다). 웨이브는 `Waves/<codeName>.csv`에 있다.
 
 - **협동** (`CoopStages.csv`, 11~19): 메인 모드. 두 사람이 맵 하나를 같이 막는다. 난이도(보통·어려움·지옥…)를 골라 들어가고, 난이도 하나가 스테이지 하나다. 이름은 `Coop` + 난이도 (`CoopNormal`). 맵 입구가 여럿이면 무리마다 슬라임을 입구에 번갈아 내보내 입구마다 같은 수가 나온다 (협동 보통은 싱글 웨이브를 복사해 시작했다)
-- **싱글** (`SingleStages.csv`, 21~): 탐험(가제). 맵마다 스테이지 하나이고, 맵 자체가 난이도다. 이름은 `Single` + 맵 (`SingleForest01`). 번호는 `order` 순서와 맞추고 mapKey(`Map_Forest01`)·iconName·backgroundName도 같은 번호를 쓴다. 탐험 이름이 확정되면 접두어를 바꾼다
+- **싱글** (`SingleStages.csv`, 21~): 탐험(가제). 맵마다 스테이지 하나이고, 맵 자체가 난이도다. 이름은 `Single` + 맵 (`SingleStage01`). 번호는 `order` 순서와 맞추고 mapKey(`Map_Stage01`)·iconName·backgroundName도 같은 번호를 쓴다. 탐험 이름이 확정되면 접두어를 바꾼다
 - 스테이지 이름(codeName)에 번호를 넣지 않는다 (번호는 `stageId` 열에만)
 
 두 시트의 공통 열:
@@ -277,8 +277,8 @@
 
 | 열 | 설명 |
 |---|---|
-| iconName | 로비에 표시할 맵 아이콘 이미지 이름 (예: `StageIcon_SingleForest01`) |
-| backgroundName | 맵 배경 이미지 이름 (예: `StageBg_SingleForest01`) |
+| iconName | 로비에 표시할 맵 아이콘 이미지 이름 (예: `StageIcon_SingleStage01`) |
+| backgroundName | 맵 배경 이미지 이름 (예: `StageBg_SingleStage01`) |
 | order | 로비에 보이는 순서 (작을수록 먼저, 1부터) |
 
 ## StageRewards.csv
@@ -312,7 +312,7 @@
 - 진행: 웨이브 시작 → 무리를 `order` 순서대로 내보낸다 (무리 앞에 `delay`, 무리 안 슬라임은 `spawnInterval` 간격) → 다 나오면 `interWaveDelay` 후 다음 웨이브. 이전 웨이브 슬라임이 남아 있어도 넘어가고, 마지막 웨이브만 슬라임이 모두 처리돼야 클리어다
 - 보스(`kind=Boss`)가 있는 웨이브가 보스 웨이브다. 따로 표시하지 않는다. 보스 웨이브도 일반 슬라임이 먼저 나오고, 보스 무리의 `delay`만큼 기다린 뒤 보스가 나온다
 - HP: 일반 = `baseHealth × (1 + normalHpGrowth)^(웨이브 - 1)`, 보스 = `baseHealth`
-- `SingleForest01`(옛 `SingleNormal`)은 10웨이브 구간 5개다. `CoopNormal`은 이걸 복사해 시작했다. 구간마다 웨이브 1~10에 그 구간의 일반 슬라임이 나오고, 10번째 웨이브는 일반 슬라임 뒤에 보스가 추가 대기(1·2구간 0.5초, 3~5구간 1초) 후 나온다. 슬라임 종류, 마릿수, 대기는 처음에 클라이언트 `WaveEasyTable` 에셋 값을 옮겨 만들었다. 클라이언트는 이 시트를 `StageData` 에셋으로 옮겨 그대로 쓴다
+- `SingleStage01`(옛 `SingleNormal`)은 10웨이브 구간 5개다. `CoopNormal`은 이걸 복사해 시작했다. 구간마다 웨이브 1~10에 그 구간의 일반 슬라임이 나오고, 10번째 웨이브는 일반 슬라임 뒤에 보스가 추가 대기(1·2구간 0.5초, 3~5구간 1초) 후 나온다. 슬라임 종류, 마릿수, 대기는 처음에 클라이언트 `WaveEasyTable` 에셋 값을 옮겨 만들었다. 클라이언트는 이 시트를 `StageData` 에셋으로 옮겨 그대로 쓴다
 - 이벤트가 생기면 열을 추가하거나 짝 파일(`Waves/<codeName>.Events.csv`)을 둔다
 
 ## Items.csv
