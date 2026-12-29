@@ -1,2 +1,2 @@
 ﻿stageId,codeName,name,enabled,spawnInterval,interWaveDelay,normalHpGrowth,mapKey,iconName,backgroundName,order
-26,SingleStage01,숲속 연못,1,0.8,2,0.06,Map_Stage01,StageIcon_SingleStage01,StageBg_SingleStage01,1
+26,SingleStage01,숲속 연못,1,0.8,2,0.11,Map_Stage01,StageIcon_SingleStage01,StageBg_SingleStage01,1
