@@ -76,7 +76,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
 26. **Units**: attackRange, attackInterval > 0, 타격 시점(`attackHitDelay`, 비면 `unit.attackHitDelay`) < `attackInterval` (전용 모션 스킬의 `attackHitDelay`도 그 유닛 간격보다 짧다), critChance 0~100, critBonus/unlockDiamondPrice ≥ 0. 일반·희귀·영웅(`gachaWeight` > 0인 등급) 유닛의 `startUnlocked`가 1이 아니면 경고 (정책: 시작부터 보유). 잠긴 유닛인데 `unlockDiamondPrice`가 0이면 경고 (구매 불가, 전설 가격 미정이면 이벤트 지급만 가능)
     - **UnitProjectiles**: 모든 유닛은 행이 반드시 있다. speed, hitRadius, lifetime > 0
 27. **Grades**: baseAttack > 0, attackGrowthRate/gachaWeight ≥ 0
-28. **뽑기**: 뽑기 drawCount ≥ 1, price ≥ 0 (뽑기 티켓). 설정은 `maxLevelRefundCoin` ≥ 0 하나뿐이다. 천장·잠긴 카드 키(`lockedCardChance`, `pityCount`, `pityGradeId`)가 남아 있으면 경고 (2026-11-24 삭제됨)
+28. **뽑기**: 뽑기 drawCount ≥ 1, price ≥ 0 (뽑기 티켓). 설정은 `maxLevelRefundCoin` ≥ 1 하나뿐이다 (뽑기 응답이 환급 여부를 `refund_coin` > 0으로 구분하므로 0이면 서버가 시작하지 않는다. 오류). 천장·잠긴 카드 키(`lockedCardChance`, `pityCount`, `pityGradeId`)가 남아 있으면 경고 (2026-11-24 삭제됨)
 29. **Enemies**: Boss는 `instantGameOver` 필수, Normal은 비운다(경고). `renderGroup`이 `kind`와 다르면 경고. baseHealth, baseSpeed > 0, lifeCost, goldReward ≥ 0
 30. **CoopStages, SingleStages**: CoopStages.difficulty는 `Difficulty` 이넘 값. spawnInterval > 0, interWaveDelay ≥ 0, normalHpGrowth ≥ 0. `enabled`가 1인 스테이지가 하나 이상 있다
 31. **웨이브 파일**: `wave`가 1부터 빠짐없이 이어지고, 웨이브마다 `order`가 1부터 빠짐없이 이어진다. count ≥ 1, delay ≥ 0. 마지막 웨이브 번호(최종 웨이브)를 보고에 적는다
