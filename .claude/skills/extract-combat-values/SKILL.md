@@ -1,6 +1,6 @@
 ---
 name: extract-combat-values
-description: 클라이언트(C:\Projects\SlimeTD) 프리팹과 애니메이션에서 전투 값을 읽어 시트에 옮긴다. 적 반지름(Enemies.radius)과 타워·스킬 공격 시점 처음 값(attackHitDelay, attackDuration). "적 반지름 다시 뽑기", "공격 시점 뽑기", 적 충돌체·모델 배율을 바꿨을 때, 새 타워나 전용 모션 스킬을 추가할 때 사용.
+description: 클라이언트(C:\Projects\SlimeTD) 프리팹과 애니메이션에서 전투 값을 읽어 시트에 옮긴다. 적 반지름(Enemies.radius)과 유닛·스킬 공격 시점 처음 값(attackHitDelay, attackDuration). "적 반지름 다시 뽑기", "공격 시점 뽑기", 적 충돌체·모델 배율을 바꿨을 때, 새 유닛나 전용 모션 스킬을 추가할 때 사용.
 ---
 
 # 프리팹·애니메이션에서 전투 값 뽑기
@@ -27,17 +27,17 @@ description: 클라이언트(C:\Projects\SlimeTD) 프리팹과 애니메이션�
 4. 프리팹 안에 다른 프리팹(모델 FBX 등)이 중첩돼 있으면 `PrefabInstance`의 `m_Modifications`에 있는 `m_LocalScale` 덮어쓰기 값을 먼저 쓰고, 없으면 원본 에셋의 값을 쓴다
 5. `radius` = `m_Radius` × 배율, 소수 첫째 자리 반올림
 
-## 공격 시점 → `Towers.csv` / `Skills.csv` `attackHitDelay`, `attackDuration`
+## 공격 시점 → `Units.csv` / `Skills.csv` `attackHitDelay`, `attackDuration`
 
-**새 타워나 새 전용 모션 스킬을 추가할 때 처음 값만 뽑는다.** 시트가 기준이라 애니메이션을 고쳤다고 다시 돌리지 않는다 (클라이언트가 재생 속도를 맞춘다).
+**새 유닛나 새 전용 모션 스킬을 추가할 때 처음 값만 뽑는다.** 시트가 기준이라 애니메이션을 고쳤다고 다시 돌리지 않는다 (클라이언트가 재생 속도를 맞춘다).
 
-1. 타워 프리팹 `Assets/Prefabs/Game/Characters/<codeName>.prefab`의 `Animator` `m_Controller` guid → 같은 guid의 `.controller.meta`를 찾아 컨트롤러를 연다 (`AnimatorOverrideController`면 바뀐 클립을 따른다)
-2. 트리거: 타워는 `Attack`, 스킬은 그 스킬의 `animTrigger`. 컨트롤러에서 `m_ConditionEvent`가 그 트리거인 전이(`AnimatorStateTransition`)의 `m_DstState`가 공격 첫 상태다
+1. 유닛 프리팹 `Assets/Prefabs/Game/Characters/<codeName>.prefab`의 `Animator` `m_Controller` guid → 같은 guid의 `.controller.meta`를 찾아 컨트롤러를 연다 (`AnimatorOverrideController`면 바뀐 클립을 따른다)
+2. 트리거: 유닛은 `Attack`, 스킬은 그 스킬의 `animTrigger`. 컨트롤러에서 `m_ConditionEvent`가 그 트리거인 전이(`AnimatorStateTransition`)의 `m_DstState`가 공격 첫 상태다
 3. 상태의 `m_Motion` guid → `.anim` 클립. 클립의 `m_Events`에서 `functionName`이 `OnAttackHit`, `OnAttackEnd`인 항목의 `time`(초)을 읽는다
 4. 첫 상태 클립에 이벤트가 없고 다음 상태로 이어지면 (예: 궁수 Draw → Release): 첫 상태에서 나가는 전이의 `m_ExitTime` × 첫 클립 길이(클립의 `m_StopTime`)를 다음 클립 이벤트 시각에 더한다. 상태가 더 이어지면 같은 방법으로 계속 더한다
    - 예) 궁수: Draw 1.333초 × 0.8125 = 1.083, Release의 `OnAttackHit` 0.033 → 1.12, `OnAttackEnd` 1.333 → 2.42
 5. 상태의 `m_Speed`가 1이 아니면 시각을 그 값으로 나눈다. 속도 파라미터(`AttackSpeed` 등)는 공격속도 배율이라 1로 본다
 6. `attackHitDelay` = 타격 시각, `attackDuration` = 끝 시각 (둘째 자리 반올림)
-7. `GameConstants`의 `tower.attackHitDelay`, `tower.attackDuration`과 같으면 비운다. 스킬은 그 타워 값과 같으면 비운다
-   - 기본값의 기준 모션인 칼 계열 기본 공격(`SwordAnimator`의 `Attack` 상태, `Sword_Attack` 클립)을 쓰는 타워는 값이 조금 달라도(모션 1.07초 vs 기본값 1초) 비운다. 모션 길이는 연출용이고 공격 간격은 `attackInterval`이 정한다
+7. `GameConstants`의 `tower.attackHitDelay`, `tower.attackDuration`과 같으면 비운다. 스킬은 그 유닛 값과 같으면 비운다
+   - 기본값의 기준 모션인 칼 계열 기본 공격(`SwordAnimator`의 `Attack` 상태, `Sword_Attack` 클립)을 쓰는 유닛은 값이 조금 달라도(모션 1.07초 vs 기본값 1초) 비운다. 모션 길이는 연출용이고 공격 간격은 `attackInterval`이 정한다
 8. `OnAttackHit`이나 `OnAttackEnd`가 없으면 값을 넣지 않고 보고한다 (클라이언트는 둘 다 있어야 공격이 끝난다)
