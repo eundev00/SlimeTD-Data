@@ -73,7 +73,7 @@ description: SlimeTD-Data의 Sheets/*.csv와 Sheets/Waves/*.csv 기획 데이터
     - DamageOverTime은 value > 0, `duration`·`interval` 필수이고 interval ≤ duration. 다른 종류는 `interval`을 비운다
     - 한 스킬에 같은 effectType이 두 번 있으면 오류, Cross와 Splash가 같이 있으면 오류
 25. **LevelUpCosts**: Grades의 모든 등급에 레벨 1~14가 빠짐없이 있다. `unitExp`, `coin`은 0 이상. `Grades.gachaWeight`가 0인 등급(뽑기에서 안 나옴)은 `unitExp`가 모두 0이어야 한다 (아니면 유닛 경험치를 얻을 길이 없어 오류). 같은 등급 안에서 레벨이 오를수록 unitExp·coin이 줄어들면 경고
-26. **Units**: attackRange, attackInterval > 0, 타격 시점(`attackHitDelay`, 비면 `tower.attackHitDelay`) < `attackInterval` (전용 모션 스킬의 `attackHitDelay`도 그 유닛 간격보다 짧다), critChance 0~100, critBonus/unlockDiamondPrice ≥ 0. 일반·희귀·영웅(`gachaWeight` > 0인 등급) 유닛의 `startUnlocked`가 1이 아니면 경고 (정책: 시작부터 보유). 잠긴 유닛인데 `unlockDiamondPrice`가 0이면 경고 (구매 불가, 전설 가격 미정이면 이벤트 지급만 가능)
+26. **Units**: attackRange, attackInterval > 0, 타격 시점(`attackHitDelay`, 비면 `unit.attackHitDelay`) < `attackInterval` (전용 모션 스킬의 `attackHitDelay`도 그 유닛 간격보다 짧다), critChance 0~100, critBonus/unlockDiamondPrice ≥ 0. 일반·희귀·영웅(`gachaWeight` > 0인 등급) 유닛의 `startUnlocked`가 1이 아니면 경고 (정책: 시작부터 보유). 잠긴 유닛인데 `unlockDiamondPrice`가 0이면 경고 (구매 불가, 전설 가격 미정이면 이벤트 지급만 가능)
     - **UnitProjectiles**: 모든 유닛은 행이 반드시 있다. speed, hitRadius, lifetime > 0
 27. **Grades**: baseAttack > 0, attackGrowthRate/gachaWeight ≥ 0
 28. **뽑기**: 뽑기 drawCount ≥ 1, price ≥ 0 (뽑기 티켓). 설정은 `maxLevelRefundCoin` ≥ 0 하나뿐이다. 천장·잠긴 카드 키(`lockedCardChance`, `pityCount`, `pityGradeId`)가 남아 있으면 경고 (2026-11-24 삭제됨)
